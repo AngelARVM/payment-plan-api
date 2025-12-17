@@ -31,7 +31,11 @@ export class PaymentPlanService {
   }
 
   async findById(id: number): Promise<PaymentPlan> {
-    return this.repo.findById(id);
+    const plan = await this.repo.findById(id);
+    if (!plan) {
+      throw new NotFoundException(`Payment plan ${id} not found`);
+    }
+    return plan;
   }
 
   private generateInstallments(
