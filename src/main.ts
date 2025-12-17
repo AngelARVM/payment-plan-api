@@ -27,7 +27,7 @@ async function bootstrap() {
     .listen(port)
     .then(() =>
       logger.log(
-        `Open API Documentation available on http://localhost:${port}/api/`,
+        `Open API Documentation available on http://localhost:${port}/api`,
       ),
     );
 }
